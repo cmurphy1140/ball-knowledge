@@ -1,6 +1,16 @@
-import csv, sys, json, collections, re, unicodedata, importlib.util
+import csv, sys, json, collections, re, unicodedata, importlib.util, os, datetime
+from pathlib import Path
 d, out = sys.argv[1], sys.argv[2]
-YEARS = range(2014, 2027)
+FIRST_YEAR = 2014
+LAST_YEAR = int(os.environ.get("LAST_YEAR", datetime.date.today().year))
+YEARS = [
+    y for y in range(FIRST_YEAR, LAST_YEAR + 1)
+    if (Path(d) / f"snaps/snap_counts_{y}.csv").exists()
+    and (Path(d) / f"rosters/roster_{y}.csv").exists()
+    and (Path(d) / f"stats/week_{y}.csv").exists()
+]
+if not YEARS:
+    raise SystemExit(f"No season CSV sets found under {d} for {FIRST_YEAR}-{LAST_YEAR}")
 FR = {"STL": "LAR", "LA": "LAR", "SD": "LAC", "OAK": "LV", "ARZ": "ARI", "BLT": "BAL", "CLV": "CLE", "HST": "HOU", "SL": "LAR"}
 def fr(t): return FR.get(t, t)
 def norm(s):

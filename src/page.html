@@ -494,8 +494,8 @@ const D = /*__DATA__*/null;
 const P = D.players, L = D.lineups, ALIAS = D.alias, PATHS = D.paths, POS = D.pos;
 const NICK = D.nick || {}, BOOM = D.boom || [], JMBIG = D.jmbig || {}, NAMED = D.named || [];
 const SITE = typeof window.BK_SITE === 'string' ? window.BK_SITE : '';
-const Y0 = 2014, Y1 = 2026, YEARS = [];
-for (let y = Y0; y <= Y1; y++) YEARS.push(y);
+const LINEUP_YEARS = Array.from(new Set(Object.keys(L).map(function (k) { return +k.slice(0, 4); }))).sort(function (a, b) { return a - b; });
+const Y0 = LINEUP_YEARS[0] || 2014, Y1 = LINEUP_YEARS[LINEUP_YEARS.length - 1] || new Date().getFullYear(), YEARS = LINEUP_YEARS.slice();
 
 // city, nickname, two team colors
 const T = {
@@ -1455,8 +1455,7 @@ $('qInput').addEventListener('keydown', function (e) {
   else if (e.key === 'Enter') { e.preventDefault(); if (sugg.length) guessQuiz(sugg[suggOn].id); }
 });
 
-function start(data) {
-  data = data || {};
+function start() {
   buildPicker();
   // settle a daily round whose clock ran out while the page was closed, and drop stale ones
   const n = dayNo();
@@ -1465,19 +1464,8 @@ function start(data) {
     else if (save.live.endAt && Date.now() >= save.live.endAt) settle(newGame(save.live.key, { daily: n, restore: save.live }), 'time');
   }
   renderHome();
-  const dq = data.quiz;
-  if (data.game && L[data.game.key]) startLineup(data.game.key, { unit: data.game.unit, timed: data.game.timed, daily: data.game.daily, restore: data.game });
-  else if (dq && QZ[dq.type] && QZ[dq.type].valid(dq.t)) startQuiz(dq.type, dq.t, dq.daily, { g: dq.guesses || [], over: dq.over, won: dq.won });
-  else show('today');
+  show('today');
 }
-const hot = window.claude && window.claude.hot;
-try {
-  if (hot && hot.snapshot) hot.snapshot(function () {
-    if (view === 'play' && game) return { game: packGame(game) };
-    if (view === 'quiz' && quiz) return { quiz: { type: quiz.type, t: quiz.t, daily: quiz.daily, guesses: quiz.guesses, over: quiz.over, won: quiz.won } };
-    return {};
-  });
-} catch (e) {}
-if (hot && hot.ready) hot.ready(start); else start((hot && hot.data) || {});
+start();
 })();
 </script>
