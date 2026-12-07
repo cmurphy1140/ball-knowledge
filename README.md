@@ -1,5 +1,9 @@
 # Ball Knowledge
 
+**Play live:** https://ball-knowledge-rouge.vercel.app
+
+![Ball Knowledge](static/og.png)
+
 Name the players who were actually on the field. Every NFL team, every season from 2014 on, with a daily lineup and three daily side games.
 
 - **Lineups.** A team and a season, drawn as a formation. Type names (or nicknames) to fill it in.
@@ -24,7 +28,7 @@ Scores and progress are saved in each visitor's own browser. There is no server 
 
 ## The data
 
-`data/data.json` is built from [nflverse](https://github.com/nflverse/nflverse-data) releases: snap counts and rosters for lineups, weekly player stats for box scores, and the schedule file for final scores.
+`data/data.json` is built from [nflverse](https://github.com/nflverse/nflverse-data) releases (licensed under [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/)): snap counts and rosters for lineups, weekly player stats for box scores, and the schedule file for final scores.
 
 ```
 npm run data         # needs bash, curl and python3; downloads into data/raw/ and rebuilds data/data.json

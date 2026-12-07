@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check bash pipeline syntax
+        run: bash -n data/fetch.sh
+      - name: Check Python build scripts syntax
+        run: PYTHONDONTWRITEBYTECODE=1 python3 -m py_compile data/build.py data/nicknames.py data/named.py
+      - name: Build static site
+        run: npm run build
+      - name: Verify assembled HTML, JS syntax, and data invariants
+        run: npm run check
